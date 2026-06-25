@@ -1,0 +1,58 @@
+# config/abdomen_tumor.yaml
+# Parameters to setup CT simulation (tumor dataset)
+
+# dataset
+numTrain: 50
+numVal: 50
+
+# System configuration (기존 abdomen geometry 그대로)
+DSD: 1500.0  # Distance Source Detector      (mm)
+DSO: 1000.0  # Distance Source Origin        (mm)
+
+# Detector parameters
+nDetector: # Number of pixels              (px)
+- 1024
+- 1024
+dDetector: # Size of each pixel            (mm)
+- 1.0
+- 1.0
+
+# Image parameters (★ 너 nii 데이터에 맞춰 수정한 부분)
+nVoxel: # Number of voxels              (vx)
+- 200
+- 200
+- 310
+dVoxel: # size of each voxel            (mm)
+- 1.0
+- 1.0
+- 1.0
+
+# Offsets
+offOrigin: # Offset of image from origin   (mm)
+- 0
+- 0
+- 0
+offDetector: # Offset of Detector            (mm)
+- 0
+- 0
+
+# Auxiliary
+accuracy: 0.5
+
+# Mode
+mode: cone
+filter: null
+
+# Angles
+totalAngle: 180.0
+startAngle: 0.0
+randomAngle: False
+
+# CT
+convert: True
+rescale_slope: 1.0
+rescale_intercept: 0.0
+normalize: True
+
+# Noise
+noise: True
