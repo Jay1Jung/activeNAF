@@ -157,6 +157,11 @@ class TIGREDataset(Dataset):
             self.voxels = torch.tensor(
                 self.get_voxels(self.geo), dtype=torch.float32, device=device
             )
+            # lesion mask for lesion-specific metrics (kept on CPU as numpy)
+            self.lesion_mask = (
+                np.asarray(data["lesion_mask"])
+                if data.get("lesion_mask") is not None else None
+            )
 
     # ------------------------------------------------------------------ #
     #  Dynamic-acquisition API

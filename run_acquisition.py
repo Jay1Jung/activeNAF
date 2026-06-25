@@ -10,11 +10,12 @@ from src.render import render, run_network
 from src.trainer import Trainer
 from src.loss import calc_mse_loss
 from src.utils import get_psnr, get_mse, get_psnr_3d, get_ssim_3d, cast_to_image
+from src.evaluation import lesion_metrics
 
 
 def config_parser():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", default="./config/abdomen_50.yaml",
+    parser.add_argument("--config", default="./config/headNeck.yaml",
                         help="configs file path")
     return parser
 
@@ -70,6 +71,15 @@ class AcquisitionTrainer(Trainer):
             "psnr_3d": get_psnr_3d(image_pred, image),
             "ssim_3d": get_ssim_3d(image_pred, image),
         }
+
+        if getattr(self.eval_dset, "lesion_mask", None) is not None:
+            les = lesion_metrics(
+                image_pred.cpu().detach().numpy(),
+                image.cpu().detach().numpy(),
+                self.eval_dset.lesion_mask,
+            )
+            for k, v in les.items():
+                self.writer.add_scalar(f"eval_lesion/{k}", v, global_step)
 
         # Logging (density / projection panels)
         show_slice = 5
