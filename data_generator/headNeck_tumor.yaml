@@ -2,7 +2,7 @@
 # Parameters to setup CT simulation (tumor dataset)
 
 # dataset
-numTrain: 50
+numTrain: 100
 numVal: 50
 
 # System configuration (기존 abdomen geometry 그대로)

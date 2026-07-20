@@ -17,9 +17,9 @@ so even saving stays within the RAM cap. Set SAVE_MAPS=False to skip.
 import os, pickle
 import numpy as np
 
-FULL_PRED   = "/workspace/activeNAF/naf_cbct/logs/headneck_measure_005/eval/epoch_03000/image_pred.npy"
-SPARSE_PRED = "/workspace/activeNAF/logs/headneck_varmin_005_12views/eval/views_012_epoch_03000/image_pred.npy"
-GT          = "/workspace/activeNAF/naf_cbct/logs/headneck_measure_005/eval/epoch_03000/image_gt.npy"
+FULL_PRED   = "/workspace/activeNAF/logs/naf_cbct/headneck_measure_005/eval/epoch_03000/image_pred.npy"
+SPARSE_PRED = "/workspace/activeNAF/logs/headneck_uniform12_005/eval/views_012_epoch_01500/image_pred.npy"
+GT          = "/workspace/activeNAF/logs/naf_cbct/headneck_measure_005/eval/epoch_03000/image_gt.npy"
 PICKLE      = "/workspace/activeNAF/data/pickles/005.pickle"
 DILATE_ITER = 3
 SAVE_MAPS   = True

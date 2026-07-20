@@ -15,7 +15,7 @@ from src.evaluation import lesion_metrics
 
 def config_parser():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", default="./config/headNeck.yaml",
+    parser.add_argument("--config", default="./config/headNeck_uniform.yaml",
                         help="configs file path")
     return parser
 
@@ -106,6 +106,13 @@ class AcquisitionTrainer(Trainer):
         os.makedirs(eval_save_dir, exist_ok=True)
         np.save(osp.join(eval_save_dir, "image_pred.npy"), image_pred.cpu().detach().numpy())
         np.save(osp.join(eval_save_dir, "image_gt.npy"), image.cpu().detach().numpy())
+        # --- save network weights alongside this exact recon (for MC/Fisher) ---
+        torch.save(
+            {"epoch": idx_epoch,
+             "network": self.net.state_dict(),
+             "network_fine": self.net_fine.state_dict() if self.net_fine is not None else None},
+            osp.join(eval_save_dir, "ckpt.tar"),
+        )
         iio.imwrite(osp.join(eval_save_dir, "slice_show_row1_gt_row2_pred.png"),
                     (cast_to_image(show_density) * 255).astype(np.uint8))
         iio.imwrite(osp.join(eval_save_dir, "proj_show_left_gt_right_pred.png"),
